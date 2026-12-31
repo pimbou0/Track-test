@@ -1,0 +1,453 @@
+# Builds the Track Test app for the iPad.
+name: Build the iPad app
+
+on:
+  push:
+    paths: [".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Where the game is. A new Netlify address goes here.
+  SITE: https://tiny-longma-33ba3e.netlify.app
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - name: Write the Xcode project
+        shell: bash
+        run: |
+          mkdir -p TrackTest.xcodeproj TrackTest/Assets.xcassets/AppIcon.appiconset Game
+          cat > TrackTest.xcodeproj/project.pbxproj <<'END_OF_FILE'
+          // !$*UTF8*$!
+          {
+          	archiveVersion = 1;
+          	classes = {
+          	};
+          	objectVersion = 56;
+          	objects = {
+
+          		A1B2C3D4E5F6000000000009 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000005; };
+          		A1B2C3D4E5F600000000000A = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000006; };
+          		A1B2C3D4E5F60000000000F0 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000004; };
+          		A1B2C3D4E5F600000000000B = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000007; };
+          		A1B2C3D4E5F600000000000C = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000008; };
+
+          		A1B2C3D4E5F6000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrackTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+          		A1B2C3D4E5F6000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackTestApp.swift; sourceTree = "<group>"; };
+          		A1B2C3D4E5F6000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreen.swift; sourceTree = "<group>"; };
+          		A1B2C3D4E5F6000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFiles.swift; sourceTree = "<group>"; };
+          		A1B2C3D4E5F6000000000007 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+          		A1B2C3D4E5F6000000000008 = {isa = PBXFileReference; lastKnownFileType = folder; path = Game; sourceTree = "<group>"; };
+
+          		A1B2C3D4E5F6000000000010 = {
+          			isa = PBXFrameworksBuildPhase;
+          			buildActionMask = 2147483647;
+          			files = ();
+          			runOnlyForDeploymentPostprocessing = 0;
+          		};
+
+          		A1B2C3D4E5F6000000000002 = {
+          			isa = PBXGroup;
+          			children = (A1B2C3D4E5F6000000000017, A1B2C3D4E5F6000000000008, A1B2C3D4E5F60000000000F1);
+          			sourceTree = "<group>";
+          		};
+          		A1B2C3D4E5F6000000000017 = {
+          			isa = PBXGroup;
+          			children = (A1B2C3D4E5F6000000000004, A1B2C3D4E5F6000000000005, A1B2C3D4E5F6000000000006, A1B2C3D4E5F6000000000007);
+          			path = TrackTest;
+          			sourceTree = "<group>";
+          		};
+          		A1B2C3D4E5F60000000000F1 = {
+          			isa = PBXGroup;
+          			children = (A1B2C3D4E5F6000000000003);
+          			name = Products;
+          			sourceTree = "<group>";
+          		};
+
+          		A1B2C3D4E5F600000000000D = {
+          			isa = PBXNativeTarget;
+          			buildConfigurationList = A1B2C3D4E5F6000000000012;
+          			buildPhases = (A1B2C3D4E5F600000000000E, A1B2C3D4E5F6000000000010, A1B2C3D4E5F600000000000F);
+          			buildRules = ();
+          			dependencies = ();
+          			name = TrackTest;
+          			productName = TrackTest;
+          			productReference = A1B2C3D4E5F6000000000003;
+          			productType = "com.apple.product-type.application";
+          		};
+
+          		A1B2C3D4E5F6000000000001 = {
+          			isa = PBXProject;
+          			attributes = {
+          				BuildIndependentTargetsInParallel = 1;
+          				LastSwiftUpdateCheck = 1500;
+          				LastUpgradeCheck = 1500;
+          			};
+          			buildConfigurationList = A1B2C3D4E5F6000000000011;
+          			compatibilityVersion = "Xcode 14.0";
+          			developmentRegion = en;
+          			hasScannedForEncodings = 0;
+          			knownRegions = (en, Base);
+          			mainGroup = A1B2C3D4E5F6000000000002;
+          			productRefGroup = A1B2C3D4E5F60000000000F1;
+          			projectDirPath = "";
+          			projectRoot = "";
+          			targets = (A1B2C3D4E5F600000000000D);
+          		};
+
+          		A1B2C3D4E5F600000000000F = {
+          			isa = PBXResourcesBuildPhase;
+          			buildActionMask = 2147483647;
+          			files = (A1B2C3D4E5F600000000000B, A1B2C3D4E5F600000000000C);
+          			runOnlyForDeploymentPostprocessing = 0;
+          		};
+          		A1B2C3D4E5F600000000000E = {
+          			isa = PBXSourcesBuildPhase;
+          			buildActionMask = 2147483647;
+          			files = (A1B2C3D4E5F60000000000F0, A1B2C3D4E5F6000000000009, A1B2C3D4E5F600000000000A);
+          			runOnlyForDeploymentPostprocessing = 0;
+          		};
+
+          		A1B2C3D4E5F6000000000013 /* Debug */ = {
+          			isa = XCBuildConfiguration;
+          			buildSettings = {
+          				ALWAYS_SEARCH_USER_PATHS = NO;
+          				CLANG_ENABLE_MODULES = YES;
+          				CLANG_ENABLE_OBJC_ARC = YES;
+          				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+          				SDKROOT = iphoneos;
+          				DEBUG_INFORMATION_FORMAT = dwarf;
+          				ENABLE_TESTABILITY = YES;
+          				ONLY_ACTIVE_ARCH = YES;
+          				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+          				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+          			};
+          			name = Debug;
+          		};
+          		A1B2C3D4E5F6000000000014 /* Release */ = {
+          			isa = XCBuildConfiguration;
+          			buildSettings = {
+          				ALWAYS_SEARCH_USER_PATHS = NO;
+          				CLANG_ENABLE_MODULES = YES;
+          				CLANG_ENABLE_OBJC_ARC = YES;
+          				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+          				SDKROOT = iphoneos;
+          				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+          				SWIFT_COMPILATION_MODE = wholemodule;
+          				VALIDATE_PRODUCT = YES;
+          			};
+          			name = Release;
+          		};
+          		A1B2C3D4E5F6000000000015 /* Debug */ = {
+          			isa = XCBuildConfiguration;
+          			buildSettings = {
+          				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+          				CODE_SIGN_STYLE = Automatic;
+          				CURRENT_PROJECT_VERSION = 1;
+          				ENABLE_PREVIEWS = NO;
+          				GENERATE_INFOPLIST_FILE = YES;
+          				INFOPLIST_KEY_CFBundleDisplayName = "Track Test";
+          				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.racing-games";
+          				INFOPLIST_KEY_NSMotionUsageDescription = "Tilt steering uses the way you hold the iPad.";
+          				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+          				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+          				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+          				INFOPLIST_KEY_UIStatusBarHidden = YES;
+          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+          				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+          				MARKETING_VERSION = 1.0;
+          				PRODUCT_BUNDLE_IDENTIFIER = "com.marcos.tracktest";
+          				PRODUCT_NAME = "$(TARGET_NAME)";
+          				SWIFT_EMIT_LOC_STRINGS = NO;
+          				SWIFT_VERSION = 5.0;
+          				TARGETED_DEVICE_FAMILY = "1,2";
+          			};
+          			name = Debug;
+          		};
+          		A1B2C3D4E5F6000000000016 /* Release */ = {
+          			isa = XCBuildConfiguration;
+          			buildSettings = {
+          				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+          				CODE_SIGN_STYLE = Automatic;
+          				CURRENT_PROJECT_VERSION = 1;
+          				ENABLE_PREVIEWS = NO;
+          				GENERATE_INFOPLIST_FILE = YES;
+          				INFOPLIST_KEY_CFBundleDisplayName = "Track Test";
+          				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.racing-games";
+          				INFOPLIST_KEY_NSMotionUsageDescription = "Tilt steering uses the way you hold the iPad.";
+          				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+          				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+          				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+          				INFOPLIST_KEY_UIStatusBarHidden = YES;
+          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+          				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+          				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+          				MARKETING_VERSION = 1.0;
+          				PRODUCT_BUNDLE_IDENTIFIER = "com.marcos.tracktest";
+          				PRODUCT_NAME = "$(TARGET_NAME)";
+          				SWIFT_EMIT_LOC_STRINGS = NO;
+          				SWIFT_VERSION = 5.0;
+          				TARGETED_DEVICE_FAMILY = "1,2";
+          			};
+          			name = Release;
+          		};
+
+          		A1B2C3D4E5F6000000000011 = {
+          			isa = XCConfigurationList;
+          			buildConfigurations = (A1B2C3D4E5F6000000000013, A1B2C3D4E5F6000000000014);
+          			defaultConfigurationIsVisible = 0;
+          			defaultConfigurationName = Release;
+          		};
+          		A1B2C3D4E5F6000000000012 = {
+          			isa = XCConfigurationList;
+          			buildConfigurations = (A1B2C3D4E5F6000000000015, A1B2C3D4E5F6000000000016);
+          			defaultConfigurationIsVisible = 0;
+          			defaultConfigurationName = Release;
+          		};
+          	};
+          	rootObject = A1B2C3D4E5F6000000000001;
+          }
+          END_OF_FILE
+          cat > TrackTest/TrackTestApp.swift <<'END_OF_FILE'
+          import SwiftUI
+
+          @main
+          struct TrackTestApp: App {
+              var body: some Scene {
+                  WindowGroup {
+                      GameScreen()
+                          .ignoresSafeArea()
+                          .background(Color.black)
+                          .statusBarHidden()
+                          .persistentSystemOverlays(.hidden)
+                          .defersSystemGestures(on: .all)
+                          .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+                  }
+              }
+          }
+          END_OF_FILE
+          cat > TrackTest/GameScreen.swift <<'END_OF_FILE'
+          import SwiftUI
+          import WebKit
+
+          /// The whole screen is the game. Its files are inside the app, so nothing is downloaded.
+          struct GameScreen: UIViewRepresentable {
+              static let start = URL(string: "game://app/index.html")!
+
+              func makeCoordinator() -> Coordinator { Coordinator() }
+
+              func makeUIView(context: Context) -> WKWebView {
+                  let setup = WKWebViewConfiguration()
+                  setup.setURLSchemeHandler(GameFiles(), forURLScheme: "game")
+                  setup.allowsInlineMediaPlayback = true
+                  setup.mediaTypesRequiringUserActionForPlayback = []
+                  // The game already knows how to run from the home screen: full height, no hint about it, no full-screen button.
+                  setup.userContentController.addUserScript(WKUserScript(
+                      source: "Object.defineProperty(navigator, 'standalone', { get: () => true });",
+                      injectionTime: .atDocumentStart, forMainFrameOnly: true))
+
+                  let view = WKWebView(frame: .zero, configuration: setup)
+                  view.uiDelegate = context.coordinator
+                  view.navigationDelegate = context.coordinator
+                  view.isOpaque = false
+                  view.backgroundColor = .black
+                  view.scrollView.isScrollEnabled = false
+                  view.scrollView.bounces = false
+                  view.scrollView.contentInsetAdjustmentBehavior = .never
+                  view.allowsLinkPreview = false
+                  view.isInspectable = true // Safari on the Mac can look inside: Develop menu, then the iPad
+
+                  if GameFiles.file(for: Self.start) == nil {
+                      view.loadHTMLString("""
+                      <meta name="viewport" content="width=device-width">
+                      <body style="background:#14161a;color:#fff;font:22px/1.5 -apple-system;padding:12vh 10vw">
+                      <h1>The game files are missing</h1>
+                      <p>On the Mac, unzip track-test.zip and put everything inside it into the Game folder of this project,
+                      so that Game holds index.html. Then press Run again.</p></body>
+                      """, baseURL: nil)
+                  } else {
+                      view.load(URLRequest(url: Self.start))
+                  }
+                  return view
+              }
+
+              func updateUIView(_ view: WKWebView, context: Context) {}
+
+              final class Coordinator: NSObject, WKUIDelegate, WKNavigationDelegate {
+                  private var restarts: [Date] = []
+
+                  /// Tilt steering: the app says yes for you.
+                  @objc(webView:requestDeviceOrientationAndMotionPermissionForOrigin:initiatedByFrame:decisionHandler:)
+                  func webView(_ webView: WKWebView,
+                               requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin,
+                               initiatedByFrame frame: WKFrameInfo,
+                               decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+                      decisionHandler(.grant)
+                  }
+
+                  /// Links (the credits) open in Safari, not over the game.
+                  @objc(webView:decidePolicyForNavigationAction:decisionHandler:)
+                  func webView(_ webView: WKWebView,
+                               decidePolicyFor action: WKNavigationAction,
+                               decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                      if let url = action.request.url, let scheme = url.scheme, scheme == "https" || scheme == "http",
+                         action.navigationType == .linkActivated {
+                          UIApplication.shared.open(url)
+                          decisionHandler(.cancel)
+                          return
+                      }
+                      decisionHandler(.allow)
+                  }
+
+                  /// If iPadOS stops the game for using too much memory, start it again, but not over and over.
+                  func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+                      restarts = restarts.filter { $0.timeIntervalSinceNow > -60 } + [Date()]
+                      if restarts.count <= 2 { webView.load(URLRequest(url: GameScreen.start)) }
+                  }
+              }
+          }
+          END_OF_FILE
+          cat > TrackTest/GameFiles.swift <<'END_OF_FILE'
+          import Foundation
+          import WebKit
+
+          /// Hands the game its files from the Game folder inside the app.
+          final class GameFiles: NSObject, WKURLSchemeHandler {
+              private let reading = DispatchQueue(label: "game.files", qos: .userInitiated, attributes: .concurrent)
+              private var open = Set<ObjectIdentifier>() // only touched on the main thread
+
+              private nonisolated static let types: [String: String] = [
+                  "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "json": "application/json",
+                  "webmanifest": "application/manifest+json", "png": "image/png", "jpg": "image/jpeg", "webp": "image/webp",
+                  "mp3": "audio/mpeg", "mp4": "video/mp4", "txt": "text/plain; charset=utf-8"
+              ]
+
+              nonisolated static func file(for url: URL) -> URL? {
+                  guard let root = Bundle.main.resourceURL?.appendingPathComponent("Game", isDirectory: true).standardizedFileURL else { return nil }
+                  let path = url.path.isEmpty || url.path == "/" ? "/index.html" : url.path
+                  let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
+                  guard file.path.hasPrefix(root.path + "/"), FileManager.default.fileExists(atPath: file.path) else { return nil }
+                  return file
+              }
+
+              func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+                  let id = ObjectIdentifier(task as AnyObject)
+                  open.insert(id)
+                  guard let url = task.request.url else { return finish(task, id, status: 400, type: "text/plain", data: Data(), url: GameScreen.start) }
+                  reading.async { [weak self] in
+                      let file = GameFiles.file(for: url)
+                      let data = file.flatMap { try? Data(contentsOf: $0, options: .mappedIfSafe) }
+                      let type = GameFiles.types[url.pathExtension.lowercased()] ?? "application/octet-stream"
+                      DispatchQueue.main.async {
+                          self?.finish(task, id, status: data == nil ? 404 : 200, type: data == nil ? "text/plain" : type, data: data ?? Data(), url: url)
+                      }
+                  }
+              }
+
+              func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {
+                  open.remove(ObjectIdentifier(task as AnyObject))
+              }
+
+              private func finish(_ task: WKURLSchemeTask, _ id: ObjectIdentifier, status: Int, type: String, data: Data, url: URL) {
+                  guard open.remove(id) != nil else { return } // the page no longer wants it; answering now would crash
+                  let head = ["Content-Type": type, "Content-Length": String(data.count), "Cache-Control": "no-store"]
+                  guard let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: head) else { return }
+                  task.didReceive(response)
+                  task.didReceive(data)
+                  task.didFinish()
+              }
+          }
+          END_OF_FILE
+          cat > TrackTest/Assets.xcassets/Contents.json <<'END_OF_FILE'
+          {"info":{"author":"xcode","version":1}}
+          END_OF_FILE
+          cat > TrackTest/Assets.xcassets/AppIcon.appiconset/Contents.json <<'END_OF_FILE'
+          {"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+          END_OF_FILE
+
+      - name: Get the game
+        shell: bash
+        run: |
+          cd Game
+          site="${SITE%/}"
+          curl -fsSL --retry 4 "$site/index.html" -o index.html || { echo "::error::The site $site did not answer. Check the address."; exit 1; }
+          if curl -fsSL "$site/files.txt" -o ../files.txt && grep -q '^index.html$' ../files.txt; then
+            echo "Using the site's own list of files."
+          else
+            echo "::warning::This site holds an older version of the game. Save a new zip from the game and drop it on the same Netlify site to get the newest one."
+            python3 - > ../files.txt <<'END_OF_LIST'
+          import json, re
+          page = open("index.html", encoding="utf-8").read()
+          m = re.search(r"window\.PARTS=(\{.*?\})", page)
+          parts = json.loads(m.group(1)) if m else {}
+          known = """
+          assets/aer0.jpg assets/aer1.jpg assets/asphalt_a.jpg assets/asphalt_n.jpg assets/bark_a.jpg assets/bark_n.jpg assets/block_a.jpg assets/block_n.jpg
+          assets/cad.bin assets/cad.jpg assets/cad.json assets/cad_paint.jpg assets/cadp.bin assets/cadp.jpg assets/cadp.json assets/cadr.bin assets/cadr.json
+          assets/cadsnd3.json assets/cadsnd3.mp3 assets/caliper.bin assets/clumps2.png assets/concrete_a.jpg assets/concrete_n.jpg assets/crash2.bin
+          assets/engine.bin assets/engine2.bin assets/engine3.bin assets/engine5.bin assets/engine7.bin assets/f1.bin assets/f1.jpg assets/f1.json
+          assets/f1_dec.webp assets/f1_dech.webp assets/f1_paint.jpg assets/f1snd.json assets/f1snd.mp3 assets/glassdust.webp assets/gravelslow.bin
+          assets/gtr.bin assets/gtr.json assets/hoods3.json assets/leaves.png assets/ls.bin assets/ls.json assets/lt_i0.bin assets/lt_i1.bin assets/lt_i2.bin
+          assets/lt_i3.bin assets/lt_i4.bin assets/lt_i5.bin assets/lt_i6.bin assets/lt_s0.bin assets/lt_s1.bin assets/lt_s2.bin assets/lt_s3.bin
+          assets/lt_s4.bin assets/m3.bin assets/m3.json assets/m3_2.jpg assets/m3n.bin assets/m3n.json assets/m3n_livery.jpg assets/metal_a.jpg
+          assets/metal_n.jpg assets/metalgrain.jpg assets/models.bin assets/models.json assets/pebbles_a2.jpg assets/pebbles_n2.jpg assets/pitgar.bin
+          assets/pitgar.jpg assets/poster.jpg assets/puddle.png assets/ra0.png assets/ra1.png assets/ra2.png assets/ra3.png assets/ra4.png assets/ra5.png
+          assets/ra6.png assets/raintire.bin assets/rims3.bin assets/rims3.json assets/ring_geo.bin assets/ring_gnd.bin assets/ring_tree.bin assets/rivals.bin
+          assets/rivals.jpg assets/rivals.json assets/rt0.jpg assets/rt1.jpg assets/rt2.jpg assets/rt3.jpg assets/rt4.jpg assets/rt5.jpg assets/rt6.jpg
+          assets/skins.jpg assets/surface.bin assets/tread3.jpg assets/tree_a.png assets/tree_c.jpg assets/turf_a.jpg assets/turf_n.jpg assets/vette.bin
+          assets/vette.jpg assets/vette.json assets/water.webp assets/gamg.bin assets/gamg.json assets/gamg.webp assets/gamg_s.webp assets/gamg_p.bin
+          assets/gamg_p.json assets/gamg_p.webp assets/gc8.bin assets/gc8.json assets/gc8.webp assets/gc8_s.webp assets/gc8_p.bin assets/gc8_p.json
+          assets/gc8_p.webp assets/gf488.bin assets/gf488.json assets/gf488.webp assets/gf488_s.webp assets/gf488_p.bin assets/gf488_p.json assets/gf488_p.webp
+          assets/glam.bin assets/glam.json assets/glam.webp assets/glam_s.webp assets/glam_p.bin assets/glam_p.json assets/glam_p.webp assets/gm4.bin
+          assets/gm4.json assets/gm4.webp assets/gm4_s.webp assets/gm4_p.bin assets/gm4_p.json assets/gm4_p.webp assets/gmcl.bin assets/gmcl.json
+          assets/gmcl.webp assets/gmcl_s.webp assets/gmcl_p.bin assets/gmcl_p.json assets/gmcl_p.webp assets/gmus.bin assets/gmus.json assets/gmus.webp
+          assets/gmus_s.webp assets/gmus_p.bin assets/gmus_p.json assets/gmus_p.webp assets/gpeu.bin assets/gpeu.json assets/gpeu.webp assets/gpeu_s.webp
+          assets/gpeu_p.bin assets/gpeu_p.json assets/gpeu_p.webp assets/gpor.bin assets/gpor.json assets/gpor.webp assets/gpor_s.webp assets/gpor_p.bin
+          assets/gpor_p.json assets/gpor_p.webp assets/snd_amg.json assets/snd_amg.mp3 assets/snd_f488.json assets/snd_f488.mp3 assets/snd_lam.json
+          assets/snd_lam.mp3 assets/snd_m4.json assets/snd_m4.mp3 assets/snd_mcl.json assets/snd_mcl.mp3 assets/snd_mus.json assets/snd_mus.mp3
+          assets/snd_por.json assets/snd_por.mp3 assets/intro.mp4 assets/intro.jpg assets/suz_aer0.jpg assets/suz_aer1.jpg assets/suz_asphalt.jpg
+          assets/suz_geo.bin assets/suz_gnd.bin assets/suz_i0.bin assets/suz_i1.bin assets/suz_i2.bin assets/suz_i3.bin assets/suz_i4.bin assets/suz_i5.bin
+          assets/suz_i6.bin assets/suz_pebbles.jpg assets/suz_ra0.png assets/suz_ra1.png assets/suz_ra2.png assets/suz_ra3.png assets/suz_ra4.png
+          assets/suz_ra5.png assets/suz_ra6.png assets/suz_ra7.png assets/suz_rt0.jpg assets/suz_rt1.jpg assets/suz_rt2.jpg assets/suz_rt3.jpg
+          assets/suz_rt4.jpg assets/suz_rt5.jpg assets/suz_rt6.jpg assets/suz_rt7.jpg assets/suz_s0.bin assets/suz_s1.bin assets/suz_s2.bin assets/suz_s3.bin
+          assets/suz_s4.bin assets/suz_tree.bin assets/suz_turf.jpg
+          """.split()
+          known += re.findall(r'src="(js/[^"]+)"', page)
+          for f in dict.fromkeys(known):
+              if f in parts: print("\n".join(f"{f}.{i}" for i in range(parts[f])))
+              else: print(f)
+          print("icon512.png")
+          END_OF_LIST
+          fi
+          export site
+          fetch() { case "$1" in index.html|*..*|/*) return 0;; esac; mkdir -p "$(dirname "$1")"; curl -fsS --retry 4 --max-time 300 "$site/$1" -o "$1" 2>/dev/null || { rm -f "$1"; echo "$1" >> ../missing.txt; }; }
+          export -f fetch
+          : > ../missing.txt
+          tr -d '\r' < ../files.txt | grep -v '^$' | xargs -P 8 -I {} bash -c 'fetch "$1"' _ {}
+          echo "Got $(find . -type f | wc -l) files, $(du -sh . | cut -f1)"
+          if [ -s ../missing.txt ]; then echo "Not on this site:"; cat ../missing.txt; fi
+          for f in js/app.js js/car.js; do [ -s "$f" ] || { echo "::error::$f is missing on $site"; exit 1; }; done
+
+      - name: Build the app
+        shell: bash
+        run: |
+          icon=TrackTest/Assets.xcassets/AppIcon.appiconset/icon.png
+          [ -s Game/icon512.png ] && sips -s format png -z 1024 1024 Game/icon512.png --out "$icon" >/dev/null || echo '{"images":[{"idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > TrackTest/Assets.xcassets/AppIcon.appiconset/Contents.json
+          xcodebuild -version
+          xcodebuild -project TrackTest.xcodeproj -target TrackTest -configuration Release -sdk iphoneos SYMROOT="$PWD/build" OBJROOT="$PWD/obj" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1 || true
+          app=build/Release-iphoneos/TrackTest.app
+          if [ ! -s "$app/TrackTest" ] || [ ! -s "$app/Game/index.html" ]; then grep -E "error:" build.log | sort -u | head -20 || true; tail -25 build.log; echo "::error::The app was not built. Copy the lines above and send them to Claude."; exit 1; fi
+          mkdir -p Payload && mv "$app" Payload/ && zip -qry Track-Test.ipa Payload
+          ls -lh Track-Test.ipa
+
+      - name: Hand over the app
+        uses: actions/upload-artifact@v7
+        with:
+          path: Track-Test.ipa
+          archive: false
+          retention-days: 14
