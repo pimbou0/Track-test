@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - name: Write the Xcode project
@@ -287,7 +287,7 @@ jobs:
                   func webView(_ webView: WKWebView,
                                requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin,
                                initiatedByFrame frame: WKFrameInfo,
-                               decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+                               decisionHandler: @escaping @MainActor @Sendable (WKPermissionDecision) -> Void) {
                       decisionHandler(.grant)
                   }
 
@@ -295,7 +295,7 @@ jobs:
                   @objc(webView:decidePolicyForNavigationAction:decisionHandler:)
                   func webView(_ webView: WKWebView,
                                decidePolicyFor action: WKNavigationAction,
-                               decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                               decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
                       if let url = action.request.url, let scheme = url.scheme, scheme == "https" || scheme == "http",
                          action.navigationType == .linkActivated {
                           UIApplication.shared.open(url)
@@ -404,18 +404,18 @@ jobs:
           assets/gamg_p.json assets/gamg_p.webp assets/gc8.bin assets/gc8.json assets/gc8.webp assets/gc8_s.webp assets/gc8_p.bin assets/gc8_p.json
           assets/gc8_p.webp assets/gf488.bin assets/gf488.json assets/gf488.webp assets/gf488_s.webp assets/gf488_p.bin assets/gf488_p.json assets/gf488_p.webp
           assets/glam.bin assets/glam.json assets/glam.webp assets/glam_s.webp assets/glam_p.bin assets/glam_p.json assets/glam_p.webp assets/gm4.bin
-          assets/gm4.json assets/gm4.webp assets/gm4_s.webp assets/gm4_p.bin assets/gm4_p.json assets/gm4_p.webp assets/gmcl.bin assets/gmcl.json
-          assets/gmcl.webp assets/gmcl_s.webp assets/gmcl_p.bin assets/gmcl_p.json assets/gmcl_p.webp assets/gmus.bin assets/gmus.json assets/gmus.webp
-          assets/gmus_s.webp assets/gmus_p.bin assets/gmus_p.json assets/gmus_p.webp assets/gpeu.bin assets/gpeu.json assets/gpeu.webp assets/gpeu_s.webp
-          assets/gpeu_p.bin assets/gpeu_p.json assets/gpeu_p.webp assets/gpor.bin assets/gpor.json assets/gpor.webp assets/gpor_s.webp assets/gpor_p.bin
-          assets/gpor_p.json assets/gpor_p.webp assets/snd_amg.json assets/snd_amg.mp3 assets/snd_f488.json assets/snd_f488.mp3 assets/snd_lam.json
-          assets/snd_lam.mp3 assets/snd_m4.json assets/snd_m4.mp3 assets/snd_mcl.json assets/snd_mcl.mp3 assets/snd_mus.json assets/snd_mus.mp3
-          assets/snd_por.json assets/snd_por.mp3 assets/intro.mp4 assets/intro.jpg assets/suz_aer0.jpg assets/suz_aer1.jpg assets/suz_asphalt.jpg
-          assets/suz_geo.bin assets/suz_gnd.bin assets/suz_i0.bin assets/suz_i1.bin assets/suz_i2.bin assets/suz_i3.bin assets/suz_i4.bin assets/suz_i5.bin
-          assets/suz_i6.bin assets/suz_pebbles.jpg assets/suz_ra0.png assets/suz_ra1.png assets/suz_ra2.png assets/suz_ra3.png assets/suz_ra4.png
-          assets/suz_ra5.png assets/suz_ra6.png assets/suz_ra7.png assets/suz_rt0.jpg assets/suz_rt1.jpg assets/suz_rt2.jpg assets/suz_rt3.jpg
-          assets/suz_rt4.jpg assets/suz_rt5.jpg assets/suz_rt6.jpg assets/suz_rt7.jpg assets/suz_s0.bin assets/suz_s1.bin assets/suz_s2.bin assets/suz_s3.bin
-          assets/suz_s4.bin assets/suz_tree.bin assets/suz_turf.jpg
+          assets/gm4.json assets/gm4.webp assets/gm4_s.webp assets/gm4_p.bin assets/gm4_p.json assets/gm4_m.bin assets/gm4_m.json assets/gm4_p.webp
+          assets/gmcl.bin assets/gmcl.json assets/gmcl.webp assets/gmcl_s.webp assets/gmcl_p.bin assets/gmcl_p.json assets/gmcl_p.webp assets/gmus.bin
+          assets/gmus.json assets/gmus.webp assets/gmus_s.webp assets/gmus_p.bin assets/gmus_p.json assets/gmus_p.webp assets/gpeu.bin assets/gpeu.json
+          assets/gpeu.webp assets/gpeu_s.webp assets/gpeu_p.bin assets/gpeu_p.json assets/gpeu_p.webp assets/gpor.bin assets/gpor.json assets/gpor.webp
+          assets/gpor_s.webp assets/gpor_p.bin assets/gpor_p.json assets/gpor_p.webp assets/snd_amg.json assets/snd_amg.mp3 assets/snd_f488.json
+          assets/snd_f488.mp3 assets/snd_lam.json assets/snd_lam.mp3 assets/snd_m4.json assets/snd_m4.mp3 assets/snd_mcl.json assets/snd_mcl.mp3
+          assets/snd_mus.json assets/snd_mus.mp3 assets/snd_por.json assets/snd_por.mp3 assets/intro.mp4 assets/intro.jpg assets/suz_aer0.jpg
+          assets/suz_aer1.jpg assets/suz_asphalt.jpg assets/suz_geo.bin assets/suz_gnd.bin assets/suz_i0.bin assets/suz_i1.bin assets/suz_i2.bin
+          assets/suz_i3.bin assets/suz_i4.bin assets/suz_i5.bin assets/suz_i6.bin assets/suz_pebbles.jpg assets/suz_ra0.png assets/suz_ra1.png
+          assets/suz_ra2.png assets/suz_ra3.png assets/suz_ra4.png assets/suz_ra5.png assets/suz_ra6.png assets/suz_ra7.png assets/suz_rt0.jpg
+          assets/suz_rt1.jpg assets/suz_rt2.jpg assets/suz_rt3.jpg assets/suz_rt4.jpg assets/suz_rt5.jpg assets/suz_rt6.jpg assets/suz_rt7.jpg assets/suz_s0.bin
+          assets/suz_s1.bin assets/suz_s2.bin assets/suz_s3.bin assets/suz_s4.bin assets/suz_tree.bin assets/suz_turf.jpg
           """.split()
           known += re.findall(r'src="(js/[^"]+)"', page)
           for f in dict.fromkeys(known):
